@@ -13,9 +13,7 @@ def max_1s_in_bin(k,l):
             else:
                 if l[i]==0:
                     zero_count+=1
-                    s-=1
-                else:
-                    s-=1
+                s-=1
                 i+=1
         mx=max(s,mx)
     print(mx)
