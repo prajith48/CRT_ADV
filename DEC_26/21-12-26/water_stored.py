@@ -37,9 +37,29 @@ def water_stored(l):
     
     return r
 
+def water_stored_optimal(l):
+    def left_max(l):
+        lm=[]
+        stack=[]
+        for i in l:
+            if not stack:
+                stack.append(i)
+                lm.append(i)
+            else:
+                if i>=stack[-1]:
+                    stack.append(i)
+                lm.append(stack[-1])
+        return (lm)
+
+    lm=left_max(l)
+    rm=left_max(l[::-1])[::-1]
+    r=0
+    for i in range(len(l)):
+        r+=(min(lm[i],rm[i])-l[i])
+    
+    return r
 
 
 
 l=[4,1,2,4,3,6,5,7,6]
-result=water_stored(l)
-print(result)
+water_stored(l)
